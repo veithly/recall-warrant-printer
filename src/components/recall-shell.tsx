@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Barcode,
   CheckCircle2,
+  ClipboardCheck,
   FileWarning,
   LockKeyhole,
   PackageCheck,
@@ -99,18 +100,18 @@ function DesktopWorkbench({ mode }: { mode: FocusMode }) {
         </div>
       </section>
 
-      <RecallNoticePanel highlighted={mode === "entry" || mode === "workbench"} />
-      <EvidenceZipper highlighted={mode === "evidence"} />
+      <RecallNoticePanel highlighted={mode === "entry" || mode === "workbench"} mode={mode} />
+      <EvidenceZipper highlighted={mode === "evidence"} mode={mode} />
       <PrintQueuePanel highlighted={mode === "proof"} />
 
       <section className="min-w-0 lg:col-span-3">
-        <InventoryBoard highlighted={mode === "review" || mode === "workbench"} />
+        <InventoryBoard highlighted={mode === "review" || mode === "workbench"} mode={mode} />
       </section>
     </div>
   );
 }
 
-function RecallNoticePanel({ highlighted }: { highlighted?: boolean }) {
+function RecallNoticePanel({ highlighted, mode }: { highlighted?: boolean; mode: FocusMode }) {
   return (
     <Panel className={cn("min-h-[420px] min-w-0 p-4 transition-colors", highlighted && "outline outline-2 outline-[var(--primary)]")}>
       <div className="mb-4 flex items-start justify-between gap-3">
@@ -135,11 +136,12 @@ function RecallNoticePanel({ highlighted }: { highlighted?: boolean }) {
           HOLD state and label output stay locked until Elastic evidence and validator rules agree on exact SKU, lot, shelf, and unit count.
         </p>
       </div>
+      {mode === "workbench" ? <ModeAction mode="workbench" className="mt-4" /> : null}
     </Panel>
   );
 }
 
-function EvidenceZipper({ highlighted }: { highlighted?: boolean }) {
+function EvidenceZipper({ highlighted, mode }: { highlighted?: boolean; mode: FocusMode }) {
   return (
     <Panel className={cn("min-h-[420px] min-w-0 p-4 transition-colors", highlighted && "outline outline-2 outline-[var(--accent)]")}>
       <div className="mb-4 flex items-center justify-between gap-3">
@@ -169,6 +171,7 @@ function EvidenceZipper({ highlighted }: { highlighted?: boolean }) {
         <ProofMini label="Query hash" value={recallCase.queryHash} />
         <ProofMini label="Affected" value={`${recallCase.affectedUnits} units`} />
       </div>
+      {mode === "evidence" ? <ModeAction mode="evidence" className="mt-4" /> : null}
     </Panel>
   );
 }
@@ -199,13 +202,13 @@ function PrintQueuePanel({ highlighted }: { highlighted?: boolean }) {
         </div>
       </div>
       <div className="mt-4 grid gap-2">
-        <Link href={`/hold/${recallCase.holdOrderId}`}>
+        <Link href={`/hold/${recallCase.holdOrderId}`} aria-label="Open proof packet">
           <Button className="min-h-11 min-w-11 w-full" variant="secondary">
             Open proof packet
             <LockKeyhole className="h-4 w-4" aria-hidden="true" />
           </Button>
         </Link>
-        <Link href={`/m/${recallCase.holdOrderId}`}>
+        <Link href={`/m/${recallCase.holdOrderId}`} aria-label="Open mobile proof">
           <Button className="min-h-11 min-w-11 w-full" variant="quiet">
             Mobile QR proof
             <QrCode className="h-4 w-4" aria-hidden="true" />
@@ -216,7 +219,7 @@ function PrintQueuePanel({ highlighted }: { highlighted?: boolean }) {
   );
 }
 
-function InventoryBoard({ highlighted }: { highlighted?: boolean }) {
+function InventoryBoard({ highlighted, mode }: { highlighted?: boolean; mode: FocusMode }) {
   return (
     <Panel className={cn("min-w-0 overflow-hidden transition-colors", highlighted && "outline outline-2 outline-[var(--primary)]")}>
       <div className="grid gap-3 border-b border-[var(--line)] p-4 md:grid-cols-[1fr_auto] md:items-center">
@@ -280,6 +283,7 @@ function InventoryBoard({ highlighted }: { highlighted?: boolean }) {
         <InlineEdit />
         <EmptyState />
       </div>
+      {mode === "review" ? <ModeAction mode="review" className="border-t border-[var(--line)] p-4" /> : null}
     </Panel>
   );
 }
@@ -327,8 +331,64 @@ function MobileProof() {
             ))}
         </div>
       </Panel>
+      <div className="mt-4 grid gap-2">
+        <Link href="/tests/proof" aria-label="Open proof checklist">
+          <Button className="w-full" variant="secondary">
+            Open proof checklist
+            <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        </Link>
+        <Link href="/workbench" aria-label="Back to recall workbench">
+          <Button className="w-full" variant="quiet">
+            Back to workbench
+          </Button>
+        </Link>
+      </div>
     </div>
   );
+}
+
+function ModeAction({ mode, className }: { mode: FocusMode; className?: string }) {
+  if (mode === "workbench") {
+    return (
+      <div className={cn("grid gap-2 sm:flex sm:flex-wrap", className)}>
+        <Link href={`/workbench/${recallCase.id}/evidence`} aria-label="Inspect Elastic evidence">
+          <Button className="w-full sm:w-auto" variant="secondary">
+            Inspect Elastic evidence
+            <SearchCheck className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        </Link>
+      </div>
+    );
+  }
+
+  if (mode === "evidence") {
+    return (
+      <div className={cn("grid gap-2 sm:flex sm:flex-wrap", className)}>
+        <Link href={`/workbench/${recallCase.id}/review`} aria-label="Review candidate lot">
+          <Button className="w-full sm:w-auto" variant="secondary">
+            Review candidate lot
+            <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        </Link>
+      </div>
+    );
+  }
+
+  if (mode === "review") {
+    return (
+      <div className={cn("grid gap-2 sm:flex sm:flex-wrap sm:justify-end", className)}>
+        <Link href={`/hold/${recallCase.holdOrderId}`} aria-label="Open signed proof packet">
+          <Button className="w-full sm:w-auto" variant="secondary">
+            Open signed proof packet
+            <LockKeyhole className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        </Link>
+      </div>
+    );
+  }
+
+  return null;
 }
 
 function ProofMini({ label, value }: { label: string; value: string }) {

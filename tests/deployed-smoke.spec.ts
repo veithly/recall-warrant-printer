@@ -16,13 +16,29 @@ test.describe("deployed recall warrant smoke", () => {
     await expect(page).toHaveURL(/\/workbench/);
     await expect(page.getByText("Recall notice", { exact: true })).toBeVisible();
 
-    await page.goto(`${deployedUrl}/workbench/CASE-RWP-2406/review`, { waitUntil: "networkidle" });
+    await page.getByRole("link", { name: /inspect elastic evidence/i }).click();
+    await expect(page).toHaveURL(/\/workbench\/CASE-RWP-2406\/evidence/);
+    await expect(page.getByRole("heading", { name: /Elastic packet EP-4A91-ELASTIC/i })).toBeVisible();
+
+    await page.getByRole("link", { name: /review candidate lot/i }).click();
+    await expect(page).toHaveURL(/\/workbench\/CASE-RWP-2406\/review/);
     await expect(page.getByText("Inline lot edit")).toBeVisible();
+    await page.getByRole("button", { name: /revalidate lot/i }).click();
+    await expect(page.getByText("Ready", { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Warrant ready" })).toBeVisible();
 
-    await page.goto(`${deployedUrl}/hold/HOLD-2406-118`, { waitUntil: "networkidle" });
+    await page.getByRole("link", { name: /open signed proof packet/i }).click();
+    await expect(page).toHaveURL(/\/hold\/HOLD-2406-118/);
     await expect(page.locator("body")).toContainText("HOLD-2406-118");
     await expect(page.locator("body")).toContainText("qh_9f72c1a8");
+
+    await page.getByRole("link", { name: /open mobile proof/i }).click();
+    await expect(page).toHaveURL(/\/m\/HOLD-2406-118/);
+    await expect(page.getByText("Mobile proof", { exact: true })).toBeVisible();
+
+    await page.getByRole("link", { name: /open proof checklist/i }).click();
+    await expect(page).toHaveURL(/\/tests\/proof/);
+    await expect(page.locator("body")).toContainText("Load a recall case");
     expect(errors).toEqual([]);
   });
 
