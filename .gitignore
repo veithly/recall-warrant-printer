@@ -1,0 +1,44 @@
+# dependencies
+node_modules/
+
+# Next.js / OpenNext output
+.next/
+.open-next/
+out/
+dist/
+
+# local env and secrets
+.env
+.env.*
+.dev.vars
+!.env.example
+
+# HackathonHunter local working package
+.hunter/
+pitch/
+artifacts/
+snapshots/
+SUBMISSION.md
+stack.lock.json
+docs/ui-mockups/
+bounty_brief.md
+notes.md
+task_plan.md
+gpt-pro-response-*.md
+video.config.json
+test-results/
+
+# generated media
+*.mp4
+*.webm
+*.mp3
+*.wav
+*.srt
+*.vtt
+*.gif
+
+# logs and caches
+*.log
+.DS_Store
+.wrangler/
+.vercel/

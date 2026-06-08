@@ -1,0 +1,47 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "recall-warrant-printer",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-06-08",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "recall-warrant-printer"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "recall-warrant-printer",
+      "database_id": "9a7f7c43-9979-46c3-a792-c2965eb0e4e7"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "recall-warrant-printer-opennext-cache"
+    },
+    {
+      "binding": "ARTIFACTS",
+      "bucket_name": "recall-warrant-artifacts"
+    }
+  ],
+  "vars": {
+    "GOOGLE_CLOUD_PROJECT": "gen-lang-client-0893648081",
+    "GOOGLE_CLOUD_PROJECT_NUMBER": "829353732116",
+    "GOOGLE_CLOUD_LOCATION": "us-central1",
+    "OPENAI_BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "OPENAI_DEFAULT_MODEL": "gemini-2.5-flash",
+    "OPENAI_MODEL_DEFAULT": "gemini-2.5-flash",
+    "OPENAI_MODEL_REASONING": "gemini-2.5-flash",
+    "REPLAY_ENABLED": "true"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

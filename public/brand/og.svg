@@ -1,0 +1,18 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Recall Warrant Printer social card">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="60" y="60" width="1080" height="510" rx="28" fill="#f5f7fa" stroke="#d8dee8" stroke-width="2"/>
+  <g transform="translate(110 120) scale(2.2)">
+    <rect x="9" y="9" width="46" height="46" rx="10" fill="#ffffff" stroke="#1d2430" stroke-width="4"/>
+    <path d="M19 32h18" stroke="#1d2430" stroke-width="4" stroke-linecap="round"/>
+    <path d="M38 20v24" stroke="#d89220" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#1d6f8a">
+      <rect x="44" y="19" width="6" height="5" rx="1.5"/>
+      <rect x="44" y="29.5" width="6" height="5" rx="1.5"/>
+      <rect x="44" y="40" width="6" height="5" rx="1.5"/>
+    </g>
+  </g>
+  <text x="110" y="345" font-family="Arial, sans-serif" font-size="76" font-weight="800" fill="#1d2430">Recall Warrant Printer</text>
+  <text x="114" y="418" font-family="Arial, sans-serif" font-size="34" font-weight="500" fill="#546071">Verify 1 recall notice before printing shelf hold labels in 60 seconds.</text>
+  <rect x="114" y="470" width="312" height="48" rx="10" fill="#d89220"/>
+  <text x="140" y="503" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">No Elastic evidence, no label</text>
+</svg>

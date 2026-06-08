@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --bg: oklch(0.995 0 0);
+  --surface: oklch(0.972 0.006 250);
+  --ink: oklch(0.172 0.018 255);
+  --muted: oklch(0.474 0.025 255);
+  --line: oklch(0.872 0.012 255);
+  --shadow-line: oklch(0.91 0.008 255);
+  --primary: oklch(0.704 0.155 65);
+  --primary-strong: oklch(0.642 0.17 62);
+  --primary-ink: oklch(0.31 0.09 58);
+  --warrant-soft: oklch(0.958 0.036 75);
+  --accent: oklch(0.496 0.105 210);
+  --accent-ink: oklch(0.31 0.086 218);
+  --accent-soft: oklch(0.88 0.06 210);
+  --success: oklch(0.52 0.13 155);
+  --success-ink: oklch(0.31 0.08 155);
+  --danger: oklch(0.56 0.18 31);
+  --danger-ink: oklch(0.36 0.13 31);
+  --space-1: 8px;
+  --row-h: 40px;
+}
+
+:root[data-density="compact"] {
+  --space-1: 4px;
+  --row-h: 28px;
+}
+
+:root[data-density="comfortable"] {
+  --space-1: 8px;
+  --row-h: 44px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--bg);
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  touch-action: manipulation;
+}
+
+.perforated-label {
+  background-image:
+    linear-gradient(90deg, transparent 0 18px, color-mix(in oklch, var(--line), transparent 35%) 18px 19px, transparent 19px),
+    radial-gradient(circle at 0 50%, transparent 0 7px, white 7.5px),
+    radial-gradient(circle at 100% 50%, transparent 0 7px, white 7.5px);
+  background-size: 26px 100%, 100% 100%, 100% 100%;
+}
+
+tbody tr {
+  height: var(--row-h);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

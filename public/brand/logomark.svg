@@ -1,0 +1,10 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Recall Warrant Printer logomark">
+  <rect x="9" y="9" width="46" height="46" rx="10" fill="#ffffff" stroke="#1d2430" stroke-width="4"/>
+  <path d="M19 32h18" stroke="#1d2430" stroke-width="4" stroke-linecap="round"/>
+  <path d="M38 20v24" stroke="#d89220" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#1d6f8a">
+    <rect x="44" y="19" width="6" height="5" rx="1.5"/>
+    <rect x="44" y="29.5" width="6" height="5" rx="1.5"/>
+    <rect x="44" y="40" width="6" height="5" rx="1.5"/>
+  </g>
+</svg>
